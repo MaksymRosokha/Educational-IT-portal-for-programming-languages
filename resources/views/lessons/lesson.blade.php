@@ -5,18 +5,18 @@
 
 <article class="current-lesson">
     @if($isAdmin)
-        <admin-panel title="Урок"
+        <admin-panel title="Lesson"
                      class="current-lesson__admin-panel admin-panel">
-            <button-with-modal-window button-text="Редагувати"
-                                      title="Редагування уроку"
+            <button-with-modal-window button-text="Edit"
+                                      title="Editing lesson"
                                       class="admin-panel__button">
                 <lesson-updater
                         link="{{ route('updateLesson') }}"
                         lesson="{{ $lesson }}">
                 </lesson-updater>
             </button-with-modal-window>
-            <button-with-modal-window button-text="Видалити"
-                                      title="Видалення уроку"
+            <button-with-modal-window button-text="Delete"
+                                      title="Deleting lesson"
                                       class="admin-panel__button">
                 <delete-confirmation
                         link="{{ route('deleteLesson') }}"
@@ -30,15 +30,15 @@
     <pre class="current-lesson__content editor-content">{!! $lesson->content !!}</pre>
     @auth('web')
         @if($lesson->test != null)
-            <span class="current-lesson__testing-title">Тестування</span>
+            <span class="current-lesson__testing-title">Testing</span>
             <form class="current-lesson__testing-block testing" action="{{ route('calculateTest') }}" method="POST">
                 @csrf
 
                 @if(isset($testResult) && !empty($testResult))
                     <div class="testing__last-result last-result">
-                        <span class="last-result__text">Результат: </span>
+                        <span class="last-result__text">Result: </span>
                         <span class="last-result__result">
-                            {{ $testResult->relative_result }} або {{ $testResult->percentage_result }}
+                            {{ $testResult->relative_result }} or {{ $testResult->percentage_result }}
                         </span>
                     </div>
                 @endif
@@ -65,20 +65,20 @@
                         </div>
                     </div>
                 @endforeach
-                <button type="submit" class="testing__submit">Відправити</button>
+                <button type="submit" class="testing__submit">Submit</button>
             </form>
             @if(isset($isAdmin) && $isAdmin)
                 <div class="current-lesson__test-abilities">
-                    <button-with-modal-window button-text="Редагувати тестування"
-                                              title="Редагування тестування"
+                    <button-with-modal-window button-text="Edit test"
+                                              title="Editing test"
                                               class="current-lesson__update-test">
                         <test-updater link="{{ route('updateTest') }}"
                                       test="{{ $lesson->test }}">
 
                         </test-updater>
                     </button-with-modal-window>
-                    <button-with-modal-window button-text="Видалити тестування"
-                                              title="Видалення тестування"
+                    <button-with-modal-window button-text="Delete test"
+                                              title="Deleting test"
                                               class="current-lesson__delete-test">
                         <delete-confirmation link="{{ route('deleteTest') }}"
                                              id="{{ $lesson->test->id }}">
@@ -94,8 +94,8 @@
                     </div>
                 @endif
                 <button-with-modal-window class="current-lesson__create-test"
-                                          button-text="Створити тестування"
-                                          title="Створення тестування">
+                                          button-text="Create test"
+                                          title="Creating test">
                     <test-creator lesson-id="{{ $lesson->id }}"
                                   link="{{ route('createTest') }}"></test-creator>
                 </button-with-modal-window>

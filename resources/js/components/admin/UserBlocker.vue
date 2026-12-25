@@ -1,17 +1,17 @@
 <template>
   <div class="user-blocker">
     <form class="user-blocker__form" @submit.prevent="this.sendData">
-      <label for="date-time" class="user-blocker__label">Введіть дату та час:</label>
+      <label for="date-time" class="user-blocker__label">Enter date and time:</label>
       <input id="date-time"
              type="datetime-local"
              class="user-blocker__input user-blocker__input--date-time"
              name="date-time"
-             placeholder="Введіть дату та час"
+             placeholder="Enter date and time"
              required
              v-model="this.dateTime"/>
 
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="user-blocker__btn-submit">Блокувати</form-button>
+      <form-button class="user-blocker__btn-submit">Block</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -66,14 +66,14 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = 'Користувач успішно заблокований';
+            this.result.text = 'User blocked successfully';
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося заблокувати користувача';
+              this.result.text = 'Failed to block user';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

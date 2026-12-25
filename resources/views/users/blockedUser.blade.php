@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Ваш акаунт заблокований')
+@section('title', 'Your account is blocked')
 
 @section('meta_tags')
     <meta http-equiv="refresh" content="120; {{ route('main') }}">
@@ -13,19 +13,19 @@
 @section('content')
     <div class="blocked-user">
         @if($user->blocked_until !== null)
-        <h3 class="blocked-user__title">Ваш акаунт заблокований</h3>
+        <h3 class="blocked-user__title">Your account is blocked</h3>
         <p class="blocked-user__text">
-            Ваш акаунт <strong class="blocked-user__text--important">{{ $user->login }}</strong>
-            заблокований до <strong class="blocked-user__text--important">{{ $user->blocked_until }}</strong>.
+            Your account <strong class="blocked-user__text--important">{{ $user->login }}</strong>
+            is blocked until <strong class="blocked-user__text--important">{{ $user->blocked_until }}</strong>.
         </p>
         <p class="blocked-user__text">
-            Всі внесені зміни не будуть зрерігатися.
+            All changes you make will not be saved.
         </p>
         <p class="blocked-user__text">
-            Ви можете користуватися акаунтом як не зареєстрований користувач поки не мине блокування.
+            You can use the account as an unregistered user until the block expires.
         </p>
         @else
-            <h3 class="blocked-user__title">Ваш акаунт активний</h3>
+            <h3 class="blocked-user__title">Your account is active</h3>
         @endif
     </div>
 @endsection

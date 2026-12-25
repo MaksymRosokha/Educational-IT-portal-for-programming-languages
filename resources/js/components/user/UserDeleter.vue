@@ -2,11 +2,11 @@
   <div class="user-deleter">
     <form class="user-deleter__form" @submit.prevent="this.sendData">
       <p class="user-deleter__label">
-        Ви впевнені, що бажаєте видалити користувача?
+        Are you sure you want to delete this user?
       </p>
 
       <input type="hidden" name="_token" :value="this.csrf">
-      <form-button class="user-deleter__btn-submit">Видалити</form-button>
+      <form-button class="user-deleter__btn-submit">Delete</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -60,14 +60,14 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = 'Користувача успішно видалено';
+            this.result.text = 'User deleted successfully';
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося видалити користувача';
+              this.result.text = 'Failed to delete user';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

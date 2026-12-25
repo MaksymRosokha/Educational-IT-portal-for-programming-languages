@@ -78,6 +78,6 @@ class LessonController extends Controller
         $lesson->delete();
 
         return redirect()->route('programInProgrammingLanguage', ['programID' => $programID])
-            ->with(['result' => "Урок успішно видалено"]);
+            ->with(['result' => "Lesson deleted successfully"]);
     }
 }

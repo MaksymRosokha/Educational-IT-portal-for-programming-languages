@@ -7,32 +7,34 @@
     <nav class="header__container">
         <div class="info">
             <a class="info__link" href="{{ route('main') }}">
-                <img class="info__logo" src="{{ asset('storage/images/icon.png') }}" alt="Логотип">
+                <img class="info__logo" src="{{ asset('storage/images/icon.png') }}" alt="Logo">
             </a>
             <a class="info__link" href="{{ route('main') }}">
-                <h1 class="info__title">Навчальний IT-портал для мов програмування</h1>
+                <h1 class="info__title">@lang('partials/header.title')</h1>
             </a>
         </div>
         <div class="references">
             @if( !isset($isMainPage) || $isMainPage === false)
-                <a class="references__link" href="{{ route('main') }}">Головна</a>
+                <a class="references__link" href="{{ route('main') }}">@lang('partials/header.main')</a>
             @endif
 
-            <a class="references__link" href="{{ route('questions') }}">Питання та відповіді</a>
+            <a class="references__link"
+               href="{{ route('questions') }}">@lang('partials/header.questions_and_answers')</a>
 
             @guest('web')
-                <a class="references__link" href="{{ route('login') }}">Вхід</a>
-                <a class="references__link" href="{{ route('signUp') }}">Реєстрація</a>
+                <a class="references__link" href="{{ route('login') }}">@lang('partials/header.sign_in')</a>
+                <a class="references__link" href="{{ route('signUp') }}">@lang('partials/header.sign_up')</a>
             @endguest
 
             @auth('web')
-                <a class="references__link" href="{{ route('user', auth('web')->user()->login) }}">Профіль</a>
+                <a class="references__link"
+                   href="{{ route('user', auth('web')->user()->login) }}">@lang('partials/header.profile')</a>
 
                 @if(auth('web')->user()->admin === 1)
-                    <a class="references__link" href="{{ route('admin') }}">Адмін-панель</a>
+                    <a class="references__link" href="{{ route('admin') }}">@lang('partials/header.admin_panel')</a>
                 @endif
 
-                <a class="references__link" href="{{ route('logout') }}">Вихід</a>
+                <a class="references__link" href="{{ route('logout') }}">@lang('partials/header.log_out')</a>
             @endauth
         </div>
     </nav>

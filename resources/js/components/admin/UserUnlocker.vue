@@ -2,11 +2,11 @@
   <div class="user-unlocker">
     <form class="user-unlocker__form" @submit.prevent="this.sendData">
       <p class="user-unlocker__label">
-        Ви впевнені, що бажаєте розблокувати користувача?
+        Are you sure you want to unblock this user?
       </p>
 
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="user-unlocker__btn-submit">Розблокувати</form-button>
+      <form-button class="user-unlocker__btn-submit">Unblock</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -59,14 +59,14 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = 'Користувач успішно розблокований';
+            this.result.text = 'User unblocked successfully';
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося розблокувати користувача';
+              this.result.text = 'Failed to unblock user';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

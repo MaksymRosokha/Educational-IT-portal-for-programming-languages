@@ -1,17 +1,17 @@
 <template>
   <div class="lesson-creator">
     <form class="lesson-creator__form" @submit.prevent="this.sendData">
-      <label for="title" class="lesson-creator__label">Введіть назву:</label>
+      <label for="title" class="lesson-creator__label">Enter a title:</label>
       <form-input-field id="title"
                         class="lesson-creator__input"
                         name-of-input="title"
                         type-of-input="text"
-                        placeholder-of-input="Введіть назву"
+                        placeholder-of-input="Enter a title"
                         :is-required="true"
                         max-length-of-input="300"
                         :value-of-input="this.title"
                         @data="this.setTitle"/>
-      <label for="editor" class="lesson-creator__label">Заповніть вміст:</label>
+      <label for="editor" class="lesson-creator__label">Enter the content:</label>
       <editor
           id="editor"
           class="lesson-creator__editor"
@@ -25,7 +25,7 @@
       />
 
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="lesson-creator__btn-submit">Створити</form-button>
+      <form-button class="lesson-creator__btn-submit">Create</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -135,7 +135,7 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = 'Урок успішно створено';
+            this.result.text = 'Lesson created successfully';
             this.result.type = "success";
             this.result.isVisible = true;
             this.clearData();
@@ -143,7 +143,7 @@ export default {
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося cтворити урок';
+              this.result.text = 'Failed to create lesson';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

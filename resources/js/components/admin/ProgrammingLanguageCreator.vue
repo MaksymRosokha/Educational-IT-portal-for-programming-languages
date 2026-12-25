@@ -1,17 +1,17 @@
 <template>
   <div class="programming-language-creator">
     <form class="programming-language-creator__form" @submit.prevent="sendData">
-      <label for="name" class="programming-language-creator__label">Введіть назву:</label>
+      <label for="name" class="programming-language-creator__label">Enter a name:</label>
       <form-input-field id="name"
                         class="programming-language-creator__input"
                         name-of-input="name"
                         type-of-input="text"
-                        placeholder-of-input="Введіть назву"
+                        placeholder-of-input="Enter a name"
                         :is-required="true"
                         max-length-of-input="100"
                         :value-of-input="name"
                         @data="setName"/>
-      <label for="logo" class="programming-language-creator__label">Виберіть зображення:</label>
+      <label for="logo" class="programming-language-creator__label">Choose an image:</label>
       <input id="logo"
              ref="imageInput"
              class="programming-language-creator__input programming-language-creator__input--file"
@@ -19,7 +19,7 @@
              name="logo"
              accept="image/*"
              @change="setImage">
-      <label for="editor" class="programming-language-creator__label">Напишіть опис:</label>
+      <label for="editor" class="programming-language-creator__label">Write a description:</label>
       <editor
           id="editor"
           class="programming-language-creator__editor"
@@ -32,7 +32,7 @@
       />
 
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="programming-language-creator__btn-submit">Створити</form-button>
+      <form-button class="programming-language-creator__btn-submit">Create</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -102,7 +102,7 @@ export default {
         }
       })
           .then(response => {
-            this.result.text = 'Мову програмування успішно створено';
+            this.result.text = 'Programming language created successfully';
             this.result.type = "success";
             this.result.isVisible = true;
             this.clearData();
@@ -110,7 +110,7 @@ export default {
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося cтворити мову програмування';
+              this.result.text = 'Failed to create programming language';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

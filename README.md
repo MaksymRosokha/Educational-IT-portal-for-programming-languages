@@ -1,66 +1,244 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Educational IT Portal for Programming Languages
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack, web-based educational platform built with Laravel. This portal provides a structured environment for users to learn programming languages through organized lessons, interactive testing, and a community knowledge base.
 
-## About Laravel
+## ✨ Key Features
+The platform is structured around three core user types:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 📚 Student Learning Experience
+This is the core learning journey:
+*   **Language Catalog:** Browse supported programming languages.
+*   **Lessons & Programs:** Read detailed, rich-text content for specific languages.
+*   **Assessment:** Take integrated lessons tests with automatic grading. Results track user proficiency (percentage and relative score).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🧑‍💻 Community & Profiles
+Facilitating peer-to-peer support:
+*   **Q&A Forum:** Users can post, edit, and answer questions.
+*   **User Profiles:** Manage personal details, activity history, and account settings.
+*   **Security:** Includes standard registration, login, and account management (including blocked user status).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### ⚙️ Administration Panel (Admin Only)
+Tools for site administrators to manage content and users:
+*   **Content Management:** Full CRUD operations for Languages, Programs, Lessons, and Tests.
+*   **User Governance:** Manage user accounts, including role assignment (admin/user) and suspension/unblocking.
+*   **Analytics:** View and search system data and user activity logs.
 
-## Learning Laravel
+## 🛠️ Tech Stack
+The project uses a modern, robust stack for separation of concerns:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+*   **Backend:** PHP 8.1+, Laravel 10
+*   **Frontend:** Vue 3, Bootstrap 5, Vite (Client-side logic)
+*   **Styling:** Sass
+*   **Database:** MySQL
+*   **Tools:** TinyMCE (Rich Text), Laravel Sanctum (API Authentication), Axios (HTTP Client), PHPUnit (Testing), Docker (Deployment).
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Quick Start (Docker)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+This is the recommended way to run the project locally.
 
-## Laravel Sponsors
+### Prerequisites
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Docker Compose included)
 
-### Premium Partners
+### Run
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+1. **Clone the repository**
+   ```bash
+   git clone <your-repository-url>
+   cd "Educational IT portal for programming languages"
+   ```
 
-## Contributing
+2. **Start the project**
+   ```bash
+   docker compose up --build
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   On the first run, the container will automatically:
+   - create `.env` (if missing)
+   - install Composer and npm dependencies
+   - build frontend assets
+   - generate the app key (if needed)
+   - wait for MySQL
+   - import `educational_it_portal.sql` (if present and the database is empty)
+   - run database migrations
+   - start the Laravel server
 
-## Code of Conduct
+   > To load the original project data, keep `educational_it_portal.sql` in the project root before the first run. The import happens only when the `users` table does not exist yet, so it will not overwrite existing data. To reset the database and re-import the dump, use `docker compose down -v` first.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. **Open the app**
 
-## Security Vulnerabilities
+   http://localhost:8000
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Useful Docker commands
+
+```bash
+# Stop containers
+docker compose down
+
+# Stop containers and remove the database volume
+docker compose down -v
+
+# Run artisan commands
+docker compose exec app php artisan tinker
+```
+
+## Manual Setup (without Docker)
+
+### Prerequisites
+
+- PHP 8.1 or newer
+- Composer
+- Node.js and npm
+- MySQL (or another database supported by Laravel)
+
+### Installation
+
+1. **Install PHP dependencies**
+   ```bash
+   composer install
+   ```
+
+2. **Install JavaScript dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Create environment file**
+   ```bash
+   cp .env.example .env
+   ```
+   On Windows PowerShell:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+4. **Generate application key**
+   ```bash
+   php artisan key:generate
+   ```
+
+5. **Configure the database**
+
+   Update the database settings in `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=educational_it_portal
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+   Create the database in MySQL before running migrations.
+
+6. **Run migrations**
+   ```bash
+   php artisan migrate
+   ```
+
+7. **Create the storage symlink (recommended)**
+   ```bash
+   php artisan storage:link
+   ```
+
+8. **Build frontend assets**
+
+   For development:
+   ```bash
+   npm run dev
+   ```
+
+   For production build:
+   ```bash
+   npm run build
+   ```
+
+9. **Start the application**
+   ```bash
+   php artisan serve
+   ```
+
+   The app will be available at `http://localhost:8000` by default.
+
+## Usage
+
+- Visit the home page to browse available programming languages and portal statistics.
+- Register an account to access profile features, take tests, and participate in Q&A.
+- Open a programming language to view its programs and lessons.
+- Open a lesson to read content and complete its test (if available).
+- Use the **Questions** section to ask questions and view/share answers.
+
+### Admin access
+
+Administrative routes are protected by authentication and admin middleware (`/admin`).  
+To grant admin access, set the user's `admin` field to `1` in the `users` table.
+
+Example (with Docker):
+```bash
+docker compose exec app php artisan tinker
+```
+
+```php
+App\Models\User::where('email', 'your@email.com')->update(['admin' => 1]);
+```
+
+The provided `educational_it_portal.sql` dump already contains an admin account (`login: maks`, `email: maksimrosoha6@gmail.com`). If you don't know its password, you can reset it via tinker:
+
+```php
+App\Models\User::where('login', 'maks')->update(['password' => bcrypt('newpassword')]);
+```
+
+## Project Structure (high level)
+
+```text
+app/
+  Http/Controllers/      # Application controllers (auth, admin, lessons, tests, Q&A, etc.)
+  Http/Requests/         # Form request validation classes
+  Models/                # Eloquent models
+  config/                  # Laravel configuration
+  database/
+    migrations/            # Database schema migrations
+    seeders/               # Database seeders
+docker/                  # Docker entrypoint script
+public/                  # Public entry point and assets
+resources/
+  js/                    # Frontend JS / Vue entry
+  sass/                  # Styles
+  views/                 # Blade templates
+  routes/
+  web.php                # Web routes
+Dockerfile               # PHP/Node app container
+docker-compose.yml       # App + MySQL services
+```
+
+## Running Tests
+
+```bash
+php artisan test
+```
+
+or
+
+```bash
+./vendor/bin/phpunit
+```
+
+With Docker:
+
+```bash
+docker compose exec app php artisan test
+```
+
+## Notes
+
+- The interface and seeded/dumped content are in English (`locale` is set to `en` in `config/app.php`).
+- The footer contains only the copyright notice; personal contact details and social links are not included.
+- The Docker setup is intended for local development and uses `php artisan serve` inside the container.
+- Uploaded images (avatars/content) are stored under `public/storage/images/...` in the current implementation.
+- Review and adapt security, validation, and deployment settings before production use.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+You are free to use, modify, and distribute this project. Please keep the copyright notice and include attribution to the original author: **Maksym Rosokha**.

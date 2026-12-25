@@ -1,38 +1,38 @@
 <template>
   <div class="password-changer">
     <form class="password-changer__form" @submit.prevent="this.sendData">
-      <label for="old_password" class="password-changer__label">Введіть старий пароль:</label>
+      <label for="old_password" class="password-changer__label">Enter your current password:</label>
       <form-input-field id="old_password"
                         class="password-changer__input"
                         name-of-input="old_password"
                         type-of-input="password"
-                        placeholder-of-input="Введіть старий пароль"
+                        placeholder-of-input="Enter your current password"
                         :is-required="true"
                         min-length-of-input="6"
                         max-length-of-input="100"
                         @data="this.setOldPassword"/>
-      <label for="new_password" class="password-changer__label">Введіть новий пароль:</label>
+      <label for="new_password" class="password-changer__label">Enter a new password:</label>
       <form-input-field id="new_password"
                         class="password-changer__input"
                         name-of-input="new_password"
                         type-of-input="password"
-                        placeholder-of-input="Введіть новий пароль"
+                        placeholder-of-input="Enter a new password"
                         :is-required="true"
                         min-length-of-input="6"
                         max-length-of-input="100"
                         @data="this.setNewPassword"/>
-      <label for="confirm_password" class="password-changer__label">Повторіть новий пароль:</label>
+      <label for="confirm_password" class="password-changer__label">Confirm your new password:</label>
       <form-input-field id="confirm_password"
                         class="password-changer__input"
                         name-of-input="confirm_password"
                         type-of-input="password"
-                        placeholder-of-input="Повторіть новий пароль"
+                        placeholder-of-input="Confirm your new password"
                         :is-required="true"
                         min-length-of-input="6"
                         max-length-of-input="100"
                         @data="this.setConfirmPassword"/>
       <input type="hidden" name="_token" :value="this.csrf">
-      <form-button class="password-changer__btn-change">Змінити пароль</form-button>
+      <form-button class="password-changer__btn-change">Change password</form-button>
     </form>
     <success-or-fail-modal-window
         class="password-changer__result-window result-window"
@@ -101,14 +101,14 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = "Пароль успішно змінено";
+            this.result.text = "Password changed successfully";
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = "Не вдалося змінити пароль";
+              this.result.text = "Failed to change password";
               this.result.type = "fail";
               this.result.isVisible = true;
             }

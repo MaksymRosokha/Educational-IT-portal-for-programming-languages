@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -7,48 +7,44 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="format-detection" content="telephone=no">
 
-    <meta name="author" content="Maksym Valentynovych Rosokha">
-    <meta name="copyright" content="Maksym Valentynovych Rosokha">
-    <meta name="address" content="Україна, Закарпатська область, Хустський район, село Нижній Бистрий">
-
     <meta name="description"
-          content="Навчальний IT-портал для мов програмування — це онлайн-ресурс, який надає безкоштовну та
-          зручну платформу для вивчення різних мов програмування. Серед основних мов, які доступні на сайті,
-          можна виділити Java, C++, JavaScript, С#, PHP та інші. Сайт пропонує навчальні матеріали різного
-          рівня складності, які допоможуть як новачкам у програмуванні, так і досвідченим програмістам розширити
-          свої знання та вміння. Кожен урок на сайті містить теоретичний матеріал, приклади коду та вправи, що
-          допоможуть закріпити знання та використовувати їх на практиці. Навчальний IT-портал для мов програмування
-          є ідеальним місцем для тих, хто хоче покращити свої навички у програмуванні та розвиватися в цій галузі.">
+          content="The Educational IT Portal for Programming Languages is an online resource that provides a free and
+          convenient platform for learning various programming languages. The main languages available on the site
+          include Java, C++, JavaScript, C#, PHP, and others. The site offers learning materials of different
+          difficulty levels to help both beginners and experienced programmers expand their knowledge and skills.
+          Each lesson contains theoretical material, code examples, and exercises to help reinforce knowledge and
+          apply it in practice. The Educational IT Portal for Programming Languages is the ideal place for those
+          who want to improve their programming skills and grow in this field.">
     <meta name="keywords"
-          content="it, IT portal, programming, IT-портал, навчання, learning, програмування, Java, C++, JavaScript, PHP, C#, уроки, lessons, вправи, онлайн-ресурс, ">
+          content="it, IT portal, programming, learning, Java, C++, JavaScript, PHP, C#, lessons, exercises, online resource, ">
 
     <link rel="canonical" href="{{ route('main') }}"/>
 
-    <meta property="og:title" content="@yield('title')  — Навчальний IT-портал для мов програмування">
-    <meta property="og:local" content="uk_UA">
+    <meta property="og:title" content="@yield('title')  — Educational IT portal for programming languages">
+    <meta property="og:local" content="en_US">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ route('main') }}">
     <meta property="og:image" content="{{ asset('storage/images/icon.png') }}">
-    <meta property="og:site_name" content="Навчальний IT-портал для мов програмування">
+    <meta property="og:site_name" content="Educational IT portal for programming languages">
     <meta property="og:description"
-          content="Навчальний IT-портал для мов програмування — це онлайн-ресурс, який надає безкоштовну та
-          зручну платформу для вивчення різних мов програмування.">
+          content="The Educational IT Portal for Programming Languages is an online resource that provides a free and
+          convenient platform for learning various programming languages.">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="@yield('title')  — Навчальний IT-портал для мов програмування">
-    <meta name="twitter:description" content="Навчальний IT-портал для мов програмування — це онлайн-ресурс, який надає безкоштовну та
-          зручну платформу для вивчення різних мов програмування.">
+    <meta name="twitter:title" content="@yield('title')  — Educational IT portal for programming languages">
+    <meta name="twitter:description" content="The Educational IT Portal for Programming Languages is an online resource that provides a free and
+          convenient platform for learning various programming languages.">
     <meta name="twitter:image" content="{{ asset('storage/images/icon.png') }}">
 
-    <meta itemprop="name" content="@yield('title') — Навчальний IT-портал для мов програмування">
-    <meta itemprop="description" content="Навчальний IT-портал для мов програмування — це онлайн-ресурс, який надає безкоштовну та
-          зручну платформу для вивчення різних мов програмування.">
+    <meta itemprop="name" content="@yield('title') — Educational IT portal for programming languages">
+    <meta itemprop="description" content="The Educational IT Portal for Programming Languages is an online resource that provides a free and
+          convenient platform for learning various programming languages.">
     <meta itemprop="image" content="{{ asset('storage/images/icon.png') }}">
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @yield('meta_tags')
 
-    <title>@yield('title') — Навчальний IT-портал для мов програмування</title>
+    <title>@yield('title') Educational IT portal for programming languages</title>
     <link rel="icon" href="{{ asset('storage/images/icon.png') }}" type="image/icon">
 
     <link rel="stylesheet" href="{{ asset('css/reboot.css') }}">

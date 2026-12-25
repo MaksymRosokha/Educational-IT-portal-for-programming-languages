@@ -244,6 +244,6 @@ class TestController extends Controller
         });
         $test->delete();
 
-        return redirect()->back()->with(['deleteTestResult' => "Тест успішно видалено"]);
+        return redirect()->back()->with(['deleteTestResult' => "Test deleted successfully"]);
     }
 }

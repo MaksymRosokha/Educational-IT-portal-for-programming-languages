@@ -26,8 +26,8 @@
                 <span class="hamburger-menu__decoration"></span>
             </div>
             <a class="link-to-program"
-               href="{{ route('programInProgrammingLanguage', ['programID' => $program->id]) }}">Програма</a>
-            <h3 class="list-of-lessons__title">Уроки:</h3>
+               href="{{ route('programInProgrammingLanguage', ['programID' => $program->id]) }}">Program</a>
+            <h3 class="list-of-lessons__title">Lessons:</h3>
             <ol class="list-of-lessons__lessons">
                 @foreach($lessons as $lessonID => $lesson)
                     <li class="list-of-lessons__lesson lesson
@@ -53,25 +53,25 @@
                 @include('lessons.lesson', ['lesson' => $currentLesson])
             @else
                 @if($isAdmin)
-                    <admin-panel title="Програма для мови програмування"
+                    <admin-panel title="Program for programming language"
                                  class="program__admin-panel admin-panel">
-                        <button-with-modal-window button-text="Редагувати"
-                                                  title="Редагування програми для мови програмування"
+                        <button-with-modal-window button-text="Edit"
+                                                  title="Editing program for programming language"
                                                   class="admin-panel__button">
                             <program-in-programming-language-updater
                                     link="{{ route('updateProgramInProgrammingLanguage') }}"
                                     program="{{ $program }}">
                             </program-in-programming-language-updater>
                         </button-with-modal-window>
-                        <button-with-modal-window button-text="Створити урок"
-                                                  title="Створення уроку"
+                        <button-with-modal-window button-text="Create lesson"
+                                                  title="Creating lesson"
                                                   class="admin-panel__button">
                             <lesson-creator link="{{ route('createLesson') }}"
                                             program-id="{{ $program->id }}">
                             </lesson-creator>
                         </button-with-modal-window>
-                        <button-with-modal-window button-text="Видалити"
-                                                  title="Видалення програми для мови програмування"
+                        <button-with-modal-window button-text="Delete"
+                                                  title="Deleting program for programming language"
                                                   class="admin-panel__button">
                             <delete-confirmation
                                     link="{{ route('deleteProgramInProgrammingLanguage') }}"
@@ -89,7 +89,7 @@
                     <div class="program__main-info">
                         <img class="program__image"
                              src="{{ asset('storage/images/programsInProgrammingLanguages/' . $program->image) }}"
-                             alt="Зображення програми {{ $program->name }}">
+                             alt="Image of program {{ $program->name }}">
                         <h2 class="program__name">{{ $program->name }}</h2>
                     </div>
                     <pre class="program__description editor-content">{!! $program->description !!}</pre>

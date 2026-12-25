@@ -1,0 +1,17 @@
+.git
+.gitignore
+.idea
+.vscode
+node_modules
+vendor
+public/build
+public/hot
+storage/*.key
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+docker-compose.yml
+Dockerfile
+README.md
+LICENSE

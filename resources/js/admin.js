@@ -31,7 +31,7 @@ function loadVueComponents() {
             }
 
             modalWindow.innerHTML = "<modal-window-with-auto-close " +
-                "                  title=\"Блокування користувача\" >" +
+                "                  title=\"Block user\" >" +
                 "<user-blocker link=\"/admin/block_user\" " +
                 "id=\"" + userID + "\">" +
                 "</user-blocker>" +
@@ -59,7 +59,7 @@ function loadVueComponents() {
             }
 
             modalWindow.innerHTML = "<modal-window-with-auto-close " +
-                "                  title=\"Розблокування користувача\" >" +
+                "                  title=\"Unblock user\" >" +
                 "<user-unlocker link=\"/admin/unlock_user\" " +
                 "id=\"" + userID + "\">" +
                 "</user-unlocker>" +
@@ -87,7 +87,7 @@ function loadVueComponents() {
             }
 
             modalWindow.innerHTML = "<modal-window-with-auto-close " +
-                "                  title=\"Видалення користувача\" >" +
+                "                  title=\"Delete user\" >" +
                 "<user-deleter link=\"/delete_user\" " +
                 "id=\"" + userID + "\">" +
                 "</user-deleter>" +
@@ -121,9 +121,9 @@ function setRoles() {
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.onreadystatechange = function () {
                 if (xhr.readyState === 4 && xhr.status === 200) {
-                    alert('Роль успішно змінена');
+                    alert('Role updated successfully');
                 } else if (xhr.readyState === 4) {
-                    alert('Не вдалося змінити роль');
+                    alert('Failed to update role');
                 }
             };
             xhr.send("id=" + userID + '&role=' + event.target.value + '&_token=' + csrf);
@@ -142,7 +142,7 @@ search.addEventListener("input", (event) => {
             usersBlock.innerHTML = xhr.response;
             loadVueComponents();
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося виконати пошук')
+            alert('Failed to perform search')
         }
     };
 
@@ -181,7 +181,7 @@ function loadMoreUsers() {
             loadVueComponents();
             isLoaded = true;
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося завантажити більше користувачів')
+            alert('Failed to load more users')
         }
     };
 

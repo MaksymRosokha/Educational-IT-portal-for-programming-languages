@@ -31,7 +31,7 @@ export function loadVueComponents() {
             }
 
             modalWindow.innerHTML = "<modal-window-with-auto-close " +
-                "                  title=\"Редагування відповіді\" >" +
+                "                  title=\"Edit answer\" >" +
                 "<answer-updater link=\"/answer_update\" " +
                 "                id=\"" + answerID + "\"> " +
                 "</answer-updater>" +
@@ -59,7 +59,7 @@ export function loadVueComponents() {
             }
 
             modalWindow.innerHTML = "<modal-window-with-auto-close " +
-                "                  title=\"Видалення відповіді\" >" +
+                "                  title=\"Delete answer\" >" +
                 "<delete-confirmation link=\"/answer_delete\" " +
                 "                id=\"" + answerID + "\"> " +
                 "</delete-confirmation>" +
@@ -90,7 +90,7 @@ isOnlyMyAnswers.addEventListener('change', function () {
             answersBlock.innerHTML = xhr.response;
             loadVueComponents();
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося вибрати тільки ваші відовіді. Можливо ви не авторизовані?')
+            alert('Failed to show only your answers. Are you logged in?')
         }
     };
 
@@ -112,7 +112,7 @@ search.addEventListener("input", (event) => {
             answersBlock.innerHTML = xhr.response;
             loadVueComponents();
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося виконати пошук')
+            alert('Failed to perform search')
         }
     };
 
@@ -156,7 +156,7 @@ function loadMoreAnswers() {
             loadVueComponents();
             isLoaded = true;
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося завантажити більше відповідей')
+            alert('Failed to load more answers')
         }
     };
 

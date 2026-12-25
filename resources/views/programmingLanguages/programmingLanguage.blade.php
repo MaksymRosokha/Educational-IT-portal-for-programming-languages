@@ -10,17 +10,17 @@
 @section('content')
     <article class="programming-language">
         @if($isAdmin)
-            <admin-panel title="Мова програмування"
+            <admin-panel title="Programming language"
                          class="programming-language__admin-panel admin-panel">
-                <button-with-modal-window button-text="Редагувати"
-                                          title="Редагування мови програмування"
+                <button-with-modal-window button-text="Edit"
+                                          title="Editing programming language"
                                           class="admin-panel__button">
                     <programming-language-updater link="{{ route('updateProgrammingLanguage') }}"
                                                   programming-language="{{ $programmingLanguage }}">
                     </programming-language-updater>
                 </button-with-modal-window>
-                <button-with-modal-window button-text="Видалити"
-                                          title="Видалення мови програмування"
+                <button-with-modal-window button-text="Delete"
+                                          title="Deleting programming language"
                                           class="admin-panel__button">
                     <delete-confirmation link="{{ route('deleteProgrammingLanguage') }}"
                                          id="{{ $programmingLanguage->id }}">
@@ -30,14 +30,14 @@
         @endif
         <img class="programming-language__logo"
              src="{{ asset('storage/images/programmingLanguages/logos/' . $programmingLanguage->logo) }}"
-             alt="Логотип мови програмування {{ $programmingLanguage->name }}">
+             alt="Logo of programming language {{ $programmingLanguage->name }}">
         <h2 class="programming-language__name">{{ $programmingLanguage->name }}</h2>
         <pre class="programming-language__description editor-content">{!! $programmingLanguage->description !!}</pre>
         @if($isAdmin)
-            <admin-panel title="Програми для мови програмування"
+            <admin-panel title="Programs for programming language"
                          class="programming-language__admin-panel admin-panel">
-                <button-with-modal-window button-text="Створити"
-                                          title="Створення програми для мови програмування"
+                <button-with-modal-window button-text="Create"
+                                          title="Creating a program for programming language"
                                           class="admin-panel__button">
                     <program-in-programming-language-creator link="{{ route('createProgramInProgrammingLanguage') }}"
                                                              programming-language-id="{{ $programmingLanguage->id }}">
@@ -59,7 +59,7 @@
                        title="{{ $program->name }}">
                         <img class="program-in-programming-language__image"
                              src="{{ asset('storage/images/programsInProgrammingLanguages/' . $program->image) }}"
-                             alt="Логотип програми {{ $program->name }}">
+                             alt="Logo of program {{ $program->name }}">
                         <h4 class="program-in-programming-language__name">
                             {{ $program->name }}
                         </h4>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Питання та відповіді')
+@section('title', 'Questions and answers')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/questions.css') }}">
@@ -17,7 +17,7 @@
 
 @section('content')
     <section class="questions-and-answers">
-        <h2 class="questions-and-answers__title">Питання та відповіді</h2>
+        <h2 class="questions-and-answers__title">Questions and answers</h2>
         @auth('web')
             <form class="questions-and-answers__create-question create-question"
                   action="{{ route('createQuestion') }}"
@@ -28,16 +28,16 @@
                        class="create-question__input-title"
                        required
                        maxlength="200"
-                       placeholder="Заголовок питання">
+                       placeholder="Question title">
                 <textarea name="description"
                           id="description"
-                          placeholder="Опис питання"
+                          placeholder="Question description"
                           maxlength="5000"
                           class="create-question__input-description"></textarea>
                 <button id="create-question"
                         class="create-question__submit"
                         type="submit">
-                    Створити
+                    Create
                 </button>
             </form>
         @endauth
@@ -46,10 +46,10 @@
                    id="search-text"
                    name="search-text"
                    class="search__text"
-                   placeholder="Пошук">
+                   placeholder="Search">
             <div class="search__only-my">
                 <input type="checkbox" id="only-my" class="search__checkbox @guest('web') visibility-hidden @endguest">
-                <label for="only-my" class="search__label @guest('web') visibility-hidden @endguest">Тільки мої</label>
+                <label for="only-my" class="search__label @guest('web') visibility-hidden @endguest">Only mine</label>
             </div>
         </div>
         <div class="questions-and-answers__questions">

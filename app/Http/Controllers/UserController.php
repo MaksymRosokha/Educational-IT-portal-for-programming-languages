@@ -43,19 +43,19 @@ class UserController extends Controller
         $user = User::query()->findOrFail($data['id']);
 
         if (Auth::id() != $user->id) {
-            return response()->json(['errors' => ['access' => 'Ви не маєте доступу до редагування цього акаунту']],
+            return response()->json(['errors' => ['access' => 'You do not have permission to edit this account']],
                 403);
         }
         $errors = [];
 
         if (!Hash::check($data['old_password'], auth('web')->user()->password)) {
-            $errors[] = 'Старий пароль введений не вірно.';
+            $errors[] = 'The current password is incorrect.';
         }
         if ($data['new_password'] !== $data['confirm_password']) {
-            $errors[] = 'Новий і повторений пароль не співпадають.';
+            $errors[] = 'The new password and its confirmation do not match.';
         }
         if ($data['new_password'] === $data['old_password']) {
-            $errors[] = 'Новий пароль не може бути ідентичним старому.';
+            $errors[] = 'The new password cannot be the same as the current password.';
         }
         if ($errors === []) {
             $user->update([
@@ -73,7 +73,7 @@ class UserController extends Controller
         $user = User::query()->findOrFail($data['id']);
 
         if (Auth::id() != $user->id) {
-            return response()->json(['errors' => ['access' => 'Ви не маєте доступу до редагування цього акаунту']],
+            return response()->json(['errors' => ['access' => 'You do not have permission to edit this account']],
                 403);
         }
 
@@ -156,7 +156,7 @@ class UserController extends Controller
         }
 
         $user->delete();
-        return redirect()->route('main')->with(['deleteUserResult' => "Акаунт успішно видалено"]);
+        return redirect()->route('main')->with(['deleteUserResult' => "Account deleted successfully"]);
     }
 
     public function showBlockedUserPage()

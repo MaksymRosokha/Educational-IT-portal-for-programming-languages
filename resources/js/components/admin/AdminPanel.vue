@@ -2,7 +2,7 @@
   <section class="admin-panel">
     <header class="admin-panel__header">
       <h4 class="admin-panel__title">
-        <i class="admin-panel__title--italic">Адмін-панель: </i>{{ this.title }}
+        <i class="admin-panel__title--italic">Admin panel: </i>{{ this.title }}
       </h4>
     </header>
     <main class="admin-panel__main">

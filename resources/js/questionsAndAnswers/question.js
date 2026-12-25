@@ -19,7 +19,7 @@ isOnlyMyQuestions.addEventListener('change', function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             questionsBlock.innerHTML = xhr.response;
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося вибрати тільки ваші питання. Можливо ви не авторизовані?')
+            alert('Failed to show only your questions. Are you logged in?')
         }
     };
 
@@ -36,7 +36,7 @@ search.addEventListener("input", (event) => {
         if (xhr.readyState === 4 && xhr.status === 200) {
             questionsBlock.innerHTML = xhr.response;
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося виконати пошук')
+            alert('Failed to perform search')
         }
     };
 
@@ -78,7 +78,7 @@ function loadMoreQuestions() {
             questionsBlock.innerHTML = xhr.response;
             isLoaded = true;
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося завантажити питання')
+            alert('Failed to load questions')
         }
     };
 

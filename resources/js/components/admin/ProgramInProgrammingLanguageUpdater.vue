@@ -1,17 +1,17 @@
 <template>
   <div class="program-in-programming-language-updater">
     <form class="program-in-programming-language-updater__form" @submit.prevent="sendData">
-      <label for="name" class="program-in-programming-language-updater__label">Введіть назву:</label>
+      <label for="name" class="program-in-programming-language-updater__label">Enter a name:</label>
       <form-input-field id="name"
                         class="program-in-programming-language-updater__input"
                         name-of-input="name"
                         type-of-input="text"
-                        placeholder-of-input="Введіть назву"
+                        placeholder-of-input="Enter a name"
                         :is-required="true"
                         max-length-of-input="100"
                         :value-of-input="programData.name"
                         @data="setName"/>
-      <label for="image" class="program-in-programming-language-updater__label">Виберіть зображення:</label>
+      <label for="image" class="program-in-programming-language-updater__label">Choose an image:</label>
       <input id="image"
              ref="imageInput"
              class="program-in-programming-language-updater__input programming-language-updater__input--file"
@@ -19,7 +19,7 @@
              name="image"
              accept="image/*"
              @change="setImage">
-      <label for="editor" class="program-in-programming-language-updater__label">Напишіть опис:</label>
+      <label for="editor" class="program-in-programming-language-updater__label">Write a description:</label>
       <editor
           id="editor"
           class="program-in-programming-language-updater__editor"
@@ -33,7 +33,7 @@
       />
 
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="program-in-programming-language-updater__btn-submit">Редагувати</form-button>
+      <form-button class="program-in-programming-language-updater__btn-submit">Edit</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -151,14 +151,14 @@ export default {
         }
       })
           .then(response => {
-            this.result.text = 'Програму успішно відредаговано';
+            this.result.text = 'Program updated successfully';
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося відредагувати програму';
+              this.result.text = 'Failed to update program';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

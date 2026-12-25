@@ -1,17 +1,17 @@
 <template>
   <div class="lesson-updater">
     <form class="lesson-updater__form" @submit.prevent="this.sendData">
-      <label for="title" class="lesson-updater__label">Введіть назву:</label>
+      <label for="title" class="lesson-updater__label">Enter a title:</label>
       <form-input-field id="title"
                         class="lesson-updater__input"
                         name-of-input="title"
                         type-of-input="text"
-                        placeholder-of-input="Введіть назву"
+                        placeholder-of-input="Enter a title"
                         :is-required="true"
                         max-length-of-input="300"
                         :value-of-input="this.lessonData.title"
                         @data="this.setTitle"/>
-      <label for="editor" class="lesson-updater__label">Заповніть вміст:</label>
+      <label for="editor" class="lesson-updater__label">Enter the content:</label>
       <editor
           id="editor"
           class="lesson-updater__editor"
@@ -25,7 +25,7 @@
       />
 
       <input type="hidden" name="_token" :value="this.csrf">
-      <form-button class="lesson-updater__btn-submit">Редагувати</form-button>
+      <form-button class="lesson-updater__btn-submit">Edit</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -133,14 +133,14 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = 'Укрок відредаговано';
+            this.result.text = 'Lesson updated successfully';
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося відредагувати урок';
+              this.result.text = 'Failed to update lesson';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

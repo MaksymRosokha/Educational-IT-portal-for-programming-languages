@@ -5,13 +5,13 @@
 <div class="author">
     <a href="{{ route('user', ['login' => $user->login]) }}" class="author__link">
         <img src="{{ asset('storage/images/users/avatars/' . $user->avatar) }}"
-             alt="Аватар автора"
+             alt="Author's avatar"
              class="author__avatar">
         <span class="author__login">
             {{ $user->login }}
             @if($user->admin === 1)
                 <img src="{{ asset('storage/images/users/admin/adminVerification.png') }}"
-                     alt="Адміністратор"
+                     alt="Administrator"
                      class="author__admin-verification">
             @endif
         </span>

@@ -7,17 +7,17 @@
              class="question-updater__input"
              required
              maxlength="200"
-             placeholder="Заголовок питання"
+             placeholder="Question title"
              v-model="questionData.title">
       <textarea name="description"
                 id="description"
-                placeholder="Опис питання"
+                placeholder="Question description"
                 maxlength="5000"
                 class="question-updater__input question-updater__input--description"
                 @keyup="this.autoScroll"
                 v-model="questionData.description"></textarea>
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="question-updater__btn-submit">Редагувати</form-button>
+      <form-button class="question-updater__btn-submit">Edit</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -81,14 +81,14 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = 'Питання успішно відредаговано';
+            this.result.text = 'Question updated successfully';
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося відредагувати питання';
+              this.result.text = 'Failed to update question';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

@@ -1,42 +1,42 @@
 <template>
   <div class="profile-editor">
     <form class="profile-editor__form" @submit.prevent="this.sendData">
-      <label for="email" class="profile-editor__label">Введіть email:</label>
+      <label for="email" class="profile-editor__label">Enter your email:</label>
       <form-input-field id="email"
                         class="profile-editor__input"
                         name-of-input="email"
                         type-of-input="email"
-                        placeholder-of-input="Введіть email"
+                        placeholder-of-input="Enter your email"
                         :is-required="true"
                         min-length-of-input="3"
                         max-length-of-input="320"
                         :value-of-input="this.userData.email"
                         @data="this.setEmail"/>
 
-      <label for="login" class="profile-editor__label">Введіть login:</label>
+      <label for="login" class="profile-editor__label">Enter your login:</label>
       <form-input-field id="login"
                         class="profile-editor__input"
                         name-of-input="login"
                         type-of-input="text"
-                        placeholder-of-input="Введіть login"
+                        placeholder-of-input="Enter your login"
                         :is-required="true"
                         min-length-of-input="3"
                         max-length-of-input="50"
                         :value-of-input="this.userData.login"
                         @data="this.setLogin"/>
 
-      <label for="name" class="profile-editor__label">Введіть ім'я:</label>
+      <label for="name" class="profile-editor__label">Enter your name:</label>
       <form-input-field id="name"
                         class="profile-editor__input"
                         name-of-input="name"
                         type-of-input="text"
-                        placeholder-of-input="Введіть ім'я"
+                        placeholder-of-input="Enter your name"
                         :is-required="false"
                         max-length-of-input="200"
                         :value-of-input="this.userData.name"
                         @data="this.setName"/>
 
-      <label class="profile-editor__label" for="date-of-birthday-field">Дата народження:</label>
+      <label class="profile-editor__label" for="date-of-birthday-field">Date of birth:</label>
       <input id="date-of-birthday-field"
              class="profile-editor__input profile-editor__input-date"
              type="date"
@@ -45,7 +45,7 @@
              :max="this.maxDate"
              v-model="this.userData.date_of_birthday">
 
-      <label class="profile-editor__label" for="avatar-field">Аватар:</label>
+      <label class="profile-editor__label" for="avatar-field">Avatar:</label>
       <input id="avatar-field"
              class="profile-editor__input profile-editor__input-file"
              ref="imageData"
@@ -54,16 +54,16 @@
              accept="image/*"
              @change="this.setAvatar">
 
-      <label class="profile-editor__label" for="about-me-field">Інформація про вас:</label>
+      <label class="profile-editor__label" for="about-me-field">About you:</label>
       <textarea id="about-me-field"
                 class="profile-editor__input profile-editor__input-textarea"
                 name="about_me"
                 maxlength="2000"
-                placeholder="Напишіть інформацію про себе"
+                placeholder="Write something about yourself"
                 v-model="this.userData.about_me"></textarea>
 
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="profile-editor__btn-change">Редагувати</form-button>
+      <form-button class="profile-editor__btn-change">Edit</form-button>
     </form>
     <success-or-fail-modal-window
         class="profile-editor__result-window result-window"
@@ -170,14 +170,14 @@ export default {
         }
       })
           .then(response => {
-            this.result.text = "Профіль успішно відредаговано";
+            this.result.text = "Profile updated successfully";
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = "Не вдалося відредагувати профіль";
+              this.result.text = "Failed to update profile";
               this.result.type = "fail";
               this.result.isVisible = true;
             }

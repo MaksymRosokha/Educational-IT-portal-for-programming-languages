@@ -99,6 +99,6 @@ class ProgramInProgrammingLanguageController extends Controller
         $program->delete();
 
         return redirect()->route('programming_language', ['id' => $programmingLanguageID])
-            ->with(['result' => "Програму успішно видалено"]);
+            ->with(['result' => "Program deleted successfully"]);
     }
 }

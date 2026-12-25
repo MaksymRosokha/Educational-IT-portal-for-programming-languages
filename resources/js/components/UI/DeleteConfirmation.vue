@@ -1,10 +1,10 @@
 <template>
   <div class="delete-confirmation">
     <form class="delete-confirmation__form" method="POST" :action="this.link">
-      <p class="delete-confirmation__label">Ви впевнені, що бажаєте видалити?</p>
+      <p class="delete-confirmation__label">Are you sure you want to delete?</p>
       <input type="hidden" name="id" :value="this.id">
       <input type="hidden" name="_token" :value="this.csrf">
-      <form-button class="delete-confirmation__btn-submit">Видалити</form-button>
+      <form-button class="delete-confirmation__btn-submit">Delete</form-button>
     </form>
   </div>
 </template>

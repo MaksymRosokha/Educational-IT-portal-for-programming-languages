@@ -1,17 +1,17 @@
 <template>
   <div class="program-in-programming-language-creator">
     <form class="program-in-programming-language-creator__form" @submit.prevent="sendData">
-      <label for="name" class="program-in-programming-language-creator__label">Введіть назву:</label>
+      <label for="name" class="program-in-programming-language-creator__label">Enter a name:</label>
       <form-input-field id="name"
                         class="program-in-programming-language-creator__input"
                         name-of-input="name"
                         type-of-input="text"
-                        placeholder-of-input="Введіть назву"
+                        placeholder-of-input="Enter a name"
                         :is-required="true"
                         max-length-of-input="100"
                         :value-of-input="name"
                         @data="setName"/>
-      <label for="image" class="program-in-programming-language-creator__label">Виберіть зображення:</label>
+      <label for="image" class="program-in-programming-language-creator__label">Choose an image:</label>
       <input id="image"
              ref="imageInput"
              class="program-in-programming-language-creator__input program-in-programming-language-creator__input--file"
@@ -19,7 +19,7 @@
              name="image"
              accept="image/*"
              @change="setImage">
-      <label for="editor" class="program-in-programming-language-creator__label">Напишіть опис:</label>
+      <label for="editor" class="program-in-programming-language-creator__label">Write a description:</label>
       <editor
           id="editor"
           class="program-in-programming-language-creator__editor"
@@ -32,7 +32,7 @@
       />
 
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="program-in-programming-language-creator__btn-submit">Створити</form-button>
+      <form-button class="program-in-programming-language-creator__btn-submit">Create</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -106,7 +106,7 @@ export default {
         }
       })
           .then(response => {
-            this.result.text = 'Програму для мови програмування успішно створено';
+            this.result.text = 'Program created successfully';
             this.result.type = "success";
             this.result.isVisible = true;
             this.clearData();
@@ -114,7 +114,7 @@ export default {
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося cтворити програму для мови програмування';
+              this.result.text = 'Failed to create program';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

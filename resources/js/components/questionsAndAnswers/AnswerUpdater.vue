@@ -3,13 +3,13 @@
     <form class="answer-updater__form" @submit.prevent="sendData">
       <textarea name="text"
                 id="text"
-                placeholder="Напишіть відповідь"
+                placeholder="Write your answer"
                 maxlength="5000"
                 class="answer-updater__input"
                 @keyup="this.autoScroll"
                 v-model="answerData.text"></textarea>
       <input type="hidden" name="_token" :value="csrf">
-      <form-button class="answer-updater__btn-submit">Редагувати</form-button>
+      <form-button class="answer-updater__btn-submit">Edit</form-button>
     </form>
 
     <success-or-fail-modal-window
@@ -64,7 +64,7 @@ export default {
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
-              alert("Не вдалося відредагувати відповідь");
+              alert("Failed to update answer");
             }
           });
     },
@@ -83,14 +83,14 @@ export default {
 
       axios.post(this.link, formData)
           .then(response => {
-            this.result.text = 'Відповідь успішно відредаговано';
+            this.result.text = 'Answer updated successfully';
             this.result.type = "success";
             this.result.isVisible = true;
           })
           .catch(error => {
             if (error.response && error.response.data && error.response.data.errors) {
               this.result.errors = error.response.data.errors;
-              this.result.text = 'Не вдалося відредагувати відповідь';
+              this.result.text = 'Failed to update answer';
               this.result.type = "fail";
               this.result.isVisible = true;
             }

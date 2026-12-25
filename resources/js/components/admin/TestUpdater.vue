@@ -4,7 +4,7 @@
       <input class="question__input-text"
              :name="'question_text-' + questionIndex"
              type="text"
-             placeholder="Введіть запитання"
+             placeholder="Enter a question"
              required
              v-model="question.title"/>
       <div class="question__answers answers">
@@ -17,7 +17,7 @@
                  required>
           <input type="text"
                  class="answer__input-text"
-                 placeholder="Введіть варіант відповіді"
+                 placeholder="Enter an answer option"
                  required
                  :name="'answer-' + questionIndex + '-' + answerIndex"
                  v-model="answer.text">
@@ -26,7 +26,7 @@
         <button @click="addAnswerOption(questionIndex)"
                 type="button"
                 class="test-updater__button test-updater__button--add-answer-option">
-          Додати варіант відповіді
+          Add answer option
         </button>
       </div>
     </div>
@@ -34,18 +34,18 @@
     <button @click="addQuestion"
             type="button"
             class="test-updater__button test-updater__button--add-question">
-      Додати запитання
+      Add question
     </button>
     <button @click="deleteQuestion"
             type="button"
             class="test-updater__button test-updater__button--delete-question">
-      Видалити запитання
+      Delete question
     </button>
 
     <input type="hidden" name="_token" :value="this.csrf">
     <input type="hidden" name="test_id" :value="this.testData.id">
 
-    <form-button class="test-updater__btn-submit">Редагувати</form-button>
+    <form-button class="test-updater__btn-submit">Edit</form-button>
   </form>
 </template>
 

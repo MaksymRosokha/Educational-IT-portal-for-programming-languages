@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Питання та відповіді')
+@section('title', 'Questions and answers')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/answers.css') }}">
@@ -25,11 +25,11 @@
             <pre class="question__description">{{ $question->description }}</pre>
             <div class="question__additional-info additional-info">
                 <span class="additional-info__date additional-info__date--date-of-creating">
-                    Створено: {{ $question->created_at }}
+                    Created: {{ $question->created_at }}
                 </span>
                 @if($question->created_at != $question->updated_at)
                     <span class="additional-info__date additional-info__date--date-of-editing">
-                        Відредаговано: {{ $question->updated_at }}
+                        Edited: {{ $question->updated_at }}
                     </span>
                 @endif
             </div>
@@ -37,8 +37,8 @@
                 <div class="question__additional-abilities additional-abilities">
                     @if($question->user->id === auth()->user()->id)
                         <button-with-modal-window class="additional-abilities__button"
-                                                  button-text="Редагувати"
-                                                  title="Редагування">
+                                                  button-text="Edit"
+                                                  title="Editing">
                             <question-updater link="{{ route('updateQuestion') }}"
                                               question="{{ $question }}">
                             </question-updater>
@@ -46,8 +46,8 @@
                     @endif
                     @if($question->user->id === auth()->user()->id || auth()->user()->admin === 1)
                         <button-with-modal-window class="additional-abilities__button"
-                                                  button-text="Видалити"
-                                                  title="Видалення">
+                                                  button-text="Delete"
+                                                  title="Deleting">
                             <delete-confirmation link="{{ route('deleteQuestion') }}"
                                                  id="{{ $question->id }}">
                             </delete-confirmation>
@@ -62,14 +62,14 @@
                   method="POST">
             <textarea name="text"
                       id="text"
-                      placeholder="Напишіть відповідь"
+                      placeholder="Write an answer"
                       class="create-answer__input-text"
                       maxlength="5000"
                       required></textarea>
                 <button id="create-answer"
                         class="create-answer__submit"
                         type="submit">
-                    Відповісти
+                    Reply
                 </button>
             </form>
         @endauth
@@ -79,10 +79,10 @@
                    id="search-text"
                    name="search-text"
                    class="search__text"
-                   placeholder="Пошук">
+                   placeholder="Search">
             <div class="search__only-my">
                 <input type="checkbox" id="only-my" class="search__checkbox @guest('web') visibility-hidden @endguest">
-                <label for="only-my" class="search__label @guest('web') visibility-hidden @endguest">Тільки мої</label>
+                <label for="only-my" class="search__label @guest('web') visibility-hidden @endguest">Only mine</label>
             </div>
         </div>
 

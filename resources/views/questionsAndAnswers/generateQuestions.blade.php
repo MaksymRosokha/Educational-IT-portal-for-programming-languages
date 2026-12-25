@@ -9,17 +9,17 @@
         </div>
         <div class="question__additional-info additional-info">
             <span class="additional-info__date additional-info__date--date-of-creating">
-                Створено: {{ $question->created_at }}
+                Created: {{ $question->created_at }}
             </span>
             @if($question->created_at != $question->updated_at)
                 <span class="additional-info__date additional-info__date--date-of-editing">
-                    Відредаговано: {{ $question->updated_at }}
+                    Edited: {{ $question->updated_at }}
                 </span>
             @endif
-            <span class="additional-info__count-of-answers">Відповіді: {{ count($question->answers) }}</span>
+            <span class="additional-info__count-of-answers">Answers: {{ count($question->answers) }}</span>
         </div>
     </div>
 @endforeach
 @if(count($questions) !== $countOfQuestions)
-    <img src="{{ asset('storage/images/loader.gif') }}" alt="Завантаження..." class="questions-and-answers__loader">
+    <img src="{{ asset('storage/images/loader.gif') }}" alt="Loading..." class="questions-and-answers__loader">
 @endif

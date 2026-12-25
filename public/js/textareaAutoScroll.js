@@ -1,13 +1,1 @@
-/******/ (() => { // webpackBootstrap
-var __webpack_exports__ = {};
-/*!********************************************!*\
-  !*** ./resources/js/textareaAutoScroll.js ***!
-  \********************************************/
-var textarea = document.querySelector("textarea");
-textarea.addEventListener("keyup", function (e) {
-  textarea.style.height = '100px';
-  var scHeight = e.target.scrollHeight;
-  textarea.style.height = scHeight + 'px';
-});
-/******/ })()
-;
+(()=>{var e=document.querySelector("textarea");e.addEventListener("keyup",(function(t){e.style.height="100px";var r=t.target.scrollHeight;e.style.height=r+"px"}))})();

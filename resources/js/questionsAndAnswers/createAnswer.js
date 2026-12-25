@@ -21,7 +21,7 @@ createAnswer.addEventListener("click", e => {
             loadVueComponents();
             text.value = '';
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося відповісти')
+            alert('Failed to post answer')
         }
     };
     xhr.send(

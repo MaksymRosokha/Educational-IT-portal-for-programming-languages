@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Реєстрація')
+@section('title', 'Sign up')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/signUp.css') }}">
@@ -9,7 +9,7 @@
 @section('content')
     <section class="sign-up">
         <div class="sign-up__wrapper">
-            <h2 class="sign-up__title">Реєстрація</h2>
+            <h2 class="sign-up__title">Sign up</h2>
             <form class="sign-up__form sign-up-form"
                   action="{{ route('registerProcess') }}"
                   method="POST"
@@ -24,7 +24,7 @@
                        class="sign-up-form__input-field"
                        type="email"
                        name="email"
-                       placeholder="Введіть email"
+                       placeholder="Enter email"
                        required
                        maxlength="320"
                        minlength="3">
@@ -36,7 +36,7 @@
                 <input id="login-field"
                        class="sign-up-form__input-field"
                        type="text" name="login"
-                       placeholder="Введіть login"
+                       placeholder="Enter login"
                        required
                        maxlength="50"
                        minlength="3">
@@ -44,12 +44,12 @@
                 @error('password')
                 <p class="sign-up-form__error">{{ $message }}</p>
                 @enderror
-                <label class="sign-up-form__label" for="password-field">Пароль:</label>
+                <label class="sign-up-form__label" for="password-field">Password:</label>
                 <input id="password-field"
                        class="sign-up-form__input-field"
                        type="password"
                        name="password"
-                       placeholder="Введіть пароль"
+                       placeholder="Enter password"
                        required
                        minlength="6"
                        maxlength="100">
@@ -58,7 +58,7 @@
                     @error('rememberMe')
                     <p class="sign-up-form__error">{{ $message }}</p>
                     @enderror
-                    <label class="sign-up-form__label" for="remember-me-field">Запам'ятати мене:</label>
+                    <label class="sign-up-form__label" for="remember-me-field">Remember me:</label>
                     <input id="remember-me-field"
                            class="sign-up-form__input-field sign-up-form__input-field--checkbox"
                            type="checkbox"
@@ -66,23 +66,23 @@
                 </div>
 
                 <details class="sign-up-form__more-input-fields more-input-fields">
-                    <summary class="more-input-fields__title">Заповнити більше інформації</summary>
+                    <summary class="more-input-fields__title">Fill in more information</summary>
 
                     @error('name')
                     <p class="sign-up-form__error">{{ $message }}</p>
                     @enderror
-                    <label class="sign-up-form__label" for="name-field">Ім'я:</label>
+                    <label class="sign-up-form__label" for="name-field">Name:</label>
                     <input id="name-field"
                            class="sign-up-form__input-field"
                            type="text"
                            name="name"
-                           placeholder="Введіть ваше ім'я"
+                           placeholder="Enter your name"
                            maxlength="200">
 
                     @error('date_of_birthday')
                     <p class="sign-up-form__error">{{ $message }}</p>
                     @enderror
-                    <label class="sign-up-form__label" for="date-of-birthday-field">Дата народження:</label>
+                    <label class="sign-up-form__label" for="date-of-birthday-field">Date of birth:</label>
                     <input id="date-of-birthday-field"
                            class="sign-up-form__input-field sign-up-form__input-date"
                            type="date"
@@ -93,7 +93,7 @@
                     @error('avatar')
                     <p class="sign-up-form__error">{{ $message }}</p>
                     @enderror
-                    <label class="sign-up-form__label" for="avatar-field">Аватар:</label>
+                    <label class="sign-up-form__label" for="avatar-field">Avatar:</label>
                     <input id="avatar-field"
                            class="sign-up-form__input-field sign-up-form__input-file"
                            type="file"
@@ -103,22 +103,22 @@
                     @error('about_me')
                     <p class="sign-up-form__error">{{ $message }}</p>
                     @enderror
-                    <label class="sign-up-form__label" for="about-me-field">Інформація про вас:</label>
+                    <label class="sign-up-form__label" for="about-me-field">About you:</label>
                     <textarea id="about-me-field"
                               class="sign-up-form__input-field sign-up-form__input-textarea"
                               name="about_me"
                               maxlength="2000"
-                              placeholder="Напишіть інформацію про себе"></textarea>
+                              placeholder="Write some information about yourself"></textarea>
 
                 </details>
 
-                <form-button class="sign-up-form__do-register" type="submit">Зареєструватися</form-button>
+                <form-button class="sign-up-form__do-register" type="submit">Sign up</form-button>
             </form>
             <table class="sign-up__additional-links">
                 <tr class="additional-link sign-up__sign-in">
-                    <th class="additional-link__label">Вже маєте акаунт?</th>
+                    <th class="additional-link__label">Already have an account?</th>
                     <td class="additional-link__link">
-                        <a class="additional-link__link" href="{{ route('login') }}">Вхід</a>
+                        <a class="additional-link__link" href="{{ route('login') }}">Sign in</a>
                     </td>
                 </tr>
             </table>

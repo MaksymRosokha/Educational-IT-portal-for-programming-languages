@@ -97,7 +97,7 @@ class AuthController extends Controller
             $request->session()->regenerate();
             return redirect()->route('main');
         }
-        return redirect()->route('login')->withErrors(['email' => 'email або пароль введені не правильно']);
+        return redirect()->route('login')->withErrors(['email' => 'The email or password is incorrect']);
     }
 
     /**

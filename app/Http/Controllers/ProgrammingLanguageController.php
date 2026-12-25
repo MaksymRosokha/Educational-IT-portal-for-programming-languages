@@ -92,6 +92,6 @@ class ProgrammingLanguageController extends Controller
         }
         $programmingLanguage->delete();
 
-        return redirect()->route('main')->with(['result' => "Мову програмування успішно видалено"]);
+        return redirect()->route('main')->with(['result' => "Programming language deleted successfully"]);
     }
 }

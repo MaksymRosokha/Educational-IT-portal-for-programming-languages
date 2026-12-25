@@ -17,7 +17,7 @@ createQuestionButton.addEventListener("click", (e) => {
             title.value = '';
             description.value = '';
         } else if (xhr.readyState === 4) {
-            alert('Не вдалося створити запитання')
+            alert('Failed to create question')
         }
     };
     xhr.send(
